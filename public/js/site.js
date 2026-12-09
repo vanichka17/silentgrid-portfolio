@@ -237,7 +237,7 @@ function drawField(t){hg.clearRect(0,0,hW,hH);const S=28,R0=120,SIG=38;hg.lineCa
     if(!RM)r+=.45*Math.sin(t/1400+(x+y)/180);
     if(dd<R0&&hI>0){k=Math.exp(-(dd/SIG)*(dd/SIG))*hI;a=.32+.6*k;if(dd>0){ox=dx/dd*6*k;oy=dy/dd*6*k}}
     hg.globalAlpha=a;
-    if(k>.08){const sz=6+(FINE?14:10)*k,zs=ZN[(x<hW/2?0:1)+(y<hH/2?0:2)],ic=zs[(((x/S)|0)*7+((y/S)|0)*13)%zs.length];hg.save();hg.translate(x+ox-sz/2,y+oy-sz/2);hg.scale(sz/16,sz/16);
+    if(k>.08){const sz=6+(FINE?8:6)*k,zs=ZN[(x<hW/2?0:1)+(y<hH/2?0:2)],ic=zs[(((x/S)|0)*7+((y/S)|0)*13)%zs.length];hg.save();hg.translate(x+ox-sz/2,y+oy-sz/2);hg.scale(sz/16,sz/16);
       hg.strokeStyle=hInk;hg.lineWidth=1.5;hg.stroke(ic);hg.restore();continue}
     hg.fillStyle=hCol;hg.beginPath();hg.arc(x+ox,y+oy,Math.max(.4,r),0,6.283);hg.fill();}
   hg.globalAlpha=1;}
